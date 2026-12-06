@@ -68,7 +68,7 @@ function filterCategoryProduct()
     global $con;
     // condition to check isset or not 
     if (isset($_GET['category'])) {
-        $category_id = $_GET['category'];
+        $category_id = (int) $_GET['category'];
         $select_product_query = "SELECT * FROM `products` WHERE category_id = $category_id";
         $select_product_result = mysqli_query($con, $select_product_query);
         $num_of_rows = mysqli_num_rows($select_product_result);
@@ -133,7 +133,7 @@ function filterBrandProduct()
     global $con;
     // condition to check isset or not 
     if (isset($_GET['brand'])) {
-        $brand_id = $_GET['brand'];
+        $brand_id = (int) $_GET['brand'];
         $select_product_query = "SELECT * FROM `products` WHERE brand_id = $brand_id";
         $select_product_result = mysqli_query($con, $select_product_query);
         $num_of_rows = mysqli_num_rows($select_product_result);
@@ -237,7 +237,7 @@ function search_product()
 {
     global $con;
     if (isset($_GET['search_data_btn'])) {
-        $search_data_value = $_GET['search_data'];
+        $search_data_value = mysqli_real_escape_string($con, $_GET['search_data']);
         $search_product_query = "SELECT * FROM `products` WHERE product_title LIKE '%$search_data_value%' OR product_keywords LIKE '%$search_data_value%'";
         $search_product_result = mysqli_query($con, $search_product_query);
         $num_of_rows = mysqli_num_rows($search_product_result);
@@ -305,7 +305,7 @@ function viewDetails()
     if (isset($_GET['product_id'])) {
         if (!isset($_GET['category'])) {
             if (!isset($_GET['brand'])) {
-                $product_id = $_GET['product_id'];
+                $product_id = (int) $_GET['product_id'];
                 $select_product_query = "SELECT * FROM `products` WHERE product_id=$product_id";
                 $select_product_result = mysqli_query($con, $select_product_query);
                 while ($row = mysqli_fetch_assoc($select_product_result)) {
@@ -458,7 +458,7 @@ function cart($num_of_items = 1)
     if (isset($_GET['add_to_cart'])) {
         global $con;
         $getIpAddress = getIPAddress();
-        $getProductId = $_GET['add_to_cart'];
+        $getProductId = (int) $_GET['add_to_cart'];
         $select_query = "SELECT * FROM `card_details` WHERE ip_address='$getIpAddress' AND product_id=$getProductId";
         $select_result = mysqli_query($con, $select_query);
         $num_of_rows = mysqli_num_rows($select_result);
